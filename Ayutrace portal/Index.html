@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayutrace Secure Login</title>
+
+    <!-- Bootstrap CSS for a professional look -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css\style.css">
+    <script src="js\script.js"></script>
+</head>
+<body class="logged-out">
+
+    <!-- Navbar (Functional: Shows the action buttons) -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm d-none" id="mainNavbar">
+        <div class="container-fluid">
+            <!-- Brand Logo -->
+            <a class="navbar-brand text-dark" href="#home" onclick="window.handleNavigation('home')">
+                <span style="color: var(--primary-green);"><i class="fas fa-leaf"></i> Ayu</span><span style="color: var(--deep-violet);">trace</span>
+            </a>
+
+            <!-- Functional Buttons (Replacing traditional links) -->
+            <div id="functionalNavbar" class="d-flex order-lg-2 ms-auto me-lg-4">
+                <a href="#dashboard" class="btn btn-primary" onclick="window.handleNavigation('dashboard')"><i class="fas fa-chart-line"></i> Dashboard</a>
+                <a href="#product-dash-section" class="btn btn-primary" onclick="window.handleNavigation('product')"><i class="fas fa-box-open"></i> Products</a>
+                <a href="#supply-chain-dash-section" class="btn btn-primary" onclick="window.handleNavigation('supply-chain')"><i class="fas fa-exchange-alt"></i> Supply Chain</a>
+                <a href="#quality-dash-section" class="btn btn-primary" onclick="window.handleNavigation('quality')"><i class="fas fa-flask"></i> Quality</a>
+                <a href="#verify" class="btn btn-secondary" onclick="window.handleNavigation('verify')"><i class="fas fa-search"></i> Verify</a>
+                
+                <!-- Profile Button -->
+                <button class="btn btn-outline-info ms-2" onclick="window.openProfileModal()">
+                    <i class="fas fa-user-circle"></i> Profile
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <main>
+        <!-- 1. Login Page Section (Initially visible) -->
+        <section id="login">
+            <div class="container">
+                <div class="card login-card bg-white mx-auto">
+                    <div class="card-body">
+                        <h1 class="text-center mb-1">
+                            <span class="logo-title"><i class="fas fa-leaf me-2"></i>Ayutrace</span>
+                        </h1>
+                        <h2 class="card-title text-center h4 mb-4" style="color: var(--accent-purple);">Secure Client Portal</h2>
+                        
+                        <form id="loginForm" onsubmit="window.handleLogin(event)">
+                            <div class="mb-3">
+                                <label for="username" class="form-label fw-bold">Username / Email</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                    <input type="text" class="form-control" id="username" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="password" class="form-label fw-bold">Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                    <input type="password" class="form-control" id="password" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="role" class="form-label fw-bold">Designated Role (RBAC)</label>
+                                <select class="form-select" id="role" required>
+                                    <option value="" disabled selected>Select your stakeholder role...</option>
+                                    <option value="farmer">Farmer</option>
+                                    <option value="processor">Processor</option>
+                                    <option value="regulator">Regulator</option>
+                                    <option value="transporter">Transporter</option>
+                                </select>
+                            </div>
+                            
+                            <div class="d-grid gap-2 mb-4">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-sign-in-alt me-2"></i> Log In to Dashboard
+                                </button>
+                            </div>
+                            
+                            <div class="text-center">
+                                <small class="d-block mb-1">
+                                    <a href="#" class="text-muted" onclick="openForgotPasswordModal()">Forgot Password?</a>
+                                </small>
+                                <small class="d-block">
+                                    <a href="#" class="accent-link" onclick="openRequestAccessModal()">Request New System Access</a>
+                                </small>
+                            </div>
+                        </form>
+
+                        <hr class="mt-4">
+                        <p class="text-center text-muted small mb-0">
+                            Powered by Blockchain & Smart Contracts for Verified Data Integrity.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 2. Home Page Section -->
+        <section id="home" class="hero text-center" style="min-height: 100vh;">
+            <div class="container">
+                <h1 class="display-4 fw-bold mb-3">Ayutrace: Digital Trust Meets Ancient Science.</h1>
+                <p class="lead mb-4">The definitive Blockchain-Based System providing 100% Verifiable authenticity for Ayurvedic herbs.</p>
+                
+                <!-- NEW ACTION BUTTONS -->
+                <div class="row justify-content-center mb-5">
+                    <div class="col-md-4 mb-3">
+                        <a href="#dashboard" class="btn btn-secondary btn-lg w-100" onclick="window.handleNavigation('dashboard')">
+                            <i class="fas fa-play me-2"></i> Get Started (Dashboard)
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <a href="#verify" class="btn btn-primary btn-lg w-100" onclick="window.handleNavigation('verify')">
+                            <i class="fas fa-search me-2"></i> Verify Product
+                        </a>
+                    </div>
+                </div>
+
+                <!-- WHY AYUTRACE? SECTION -->
+                <div class="row justify-content-center pt-4 pb-5">
+                    <div class="col-md-10">
+                        <h3 class="text-white mb-4" style="font-weight: 600;">Why Ayutrace?</h3>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="visual-feature-box">
+                                    <i class="fas fa-certificate d-block" style="color: var(--accent-gold);"></i>
+                                    <h5 style="color: var(--primary-green);">Complete Transparency</h5>
+                                    <p class="small">Full visibility and authenticity verification for every Ayurvedic product.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="visual-feature-box">
+                                    <i class="fas fa-lock d-block" style="color: var(--accent-gold);"></i>
+                                    <h5 style="color: var(--primary-green);">Immutable Records</h5>
+                                    <p class="small">Blockchain technology ensures tamper-proof tracking of every product movement.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="visual-feature-box">
+                                    <i class="fas fa-vial d-block" style="color: var(--accent-gold);"></i>
+                                    <h5 style="color: var(--primary-green);">Quality Assurance</h5>
+                                    <p class="small">Complete documentation of quality tests and compliance certificates at every stage.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="visual-feature-box">
+                                    <i class="fas fa-shipping-fast d-block" style="color: var(--accent-gold);"></i>
+                                    <h5 style="color: var(--primary-green);">Supply Chain Visibility</h5>
+                                    <p class="small">Real-time tracking from raw materials to final consumer delivery.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="visual-feature-box">
+                                    <i class="fas fa-user-check d-block" style="color: var(--accent-gold);"></i>
+                                    <h5 style="color: var(--primary-green);">Consumer Trust</h5>
+                                    <p class="small">Instant product verification through QR codes for complete transparency.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="visual-feature-box">
+                                    <i class="fas fa-ban d-block" style="color: var(--accent-gold);"></i>
+                                    <h5 style="color: var(--primary-green);">Anti-Counterfeiting</h5>
+                                    <p class="small">Prevent fraud and adulteration with unique blockchain identifiers.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- END WHY AYUTRACE? SECTION -->
+            </div>
+        </section>
+        
+        <!-- 3. Dashboard Section (Standard Role-Based View) -->
+        <section id="dashboard" class="py-5 bg-light-green-bg">
+            <div class="container">
+                <h2 class="text-center mb-5" style="color: var(--hero-bg-dark);">Operational Dashboard</h2>
+                <h4 class="text-center mb-4 text-muted" id="dashboard-welcome-message"></h4>
+                
+                <div class="row justify-content-center">
+                    <div class="col-md-12">
+                        <div class="card p-4 mb-4 shadow-sm">
+                            <h3 style="color: var(--deep-violet);">
+                                <i class="fas fa-cogs me-2"></i> Welcome back, AyurVeda Pharmaceuticals
+                            </h3>
+                            <p class="text-muted">Here's what's happening with your supply chain today:</p>
+                            
+                            <div class="row pt-3">
+                                <!-- Metric 1: Total Products -->
+                                <div class="col-md-3 mb-3">
+                                    <div class="stat-metric-card" onclick="window.openDashModal('Total Products', 'dashboard-total-products')">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div>
+                                                <h3 class="mb-0">24</h3>
+                                                <small class="text-muted">Total Products</small>
+                                            </div>
+                                            <i class="fas fa-boxes fa-2x" style="color: var(--accent-teal);"></i>
+                                        </div>
+                                        <small class="text-success fw-bold">↑ 12% from last month</small>
+                                    </div>
+                                </div>
+                                
+                                <!-- Metric 2: Active Batches -->
+                                <div class="col-md-3 mb-3">
+                                    <div class="stat-metric-card" onclick="window.openDashModal('Active Batches', 'dashboard-active-batches')">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div>
+                                                <h3 class="mb-0">156</h3>
+                                                <small class="text-muted">Active Batches</small>
+                                            </div>
+                                            <i class="fas fa-cubes fa-2x" style="color: var(--accent-teal);"></i>
+                                        </div>
+                                        <small class="text-success fw-bold">↑ 8% from last month</small>
+                                    </div>
+                                </div>
+
+                                <!-- Metric 3: Verified Products -->
+                                <div class="col-md-3 mb-3">
+                                    <div class="stat-metric-card" onclick="window.openDashModal('Verified Products', 'dashboard-verified-products')">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div>
+                                                <h3 class="mb-0">22</h3>
+                                                <small class="text-muted">Verified Products</small>
+                                            </div>
+                                            <i class="fas fa-check-circle fa-2x" style="color: var(--primary-green);"></i>
+                                        </div>
+                                        <small class="text-success fw-bold">100% Passed quality checks</small>
+                                    </div>
+                                </div>
+
+                                <!-- Metric 4: Pending Verifications -->
+                                <div class="col-md-3 mb-3">
+                                    <div class="stat-metric-card" onclick="window.openDashModal('Pending Verifications', 'dashboard-pending-verifications')">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div>
+                                                <h3 class="mb-0 text-danger">2</h3>
+                                                <small class="text-muted">Pending Verifications</small>
+                                            </div>
+                                            <i class="fas fa-hourglass-half fa-2x" style="color: var(--accent-gold);"></i>
+                                        </div>
+                                        <small class="text-danger fw-bold">Awaiting approval</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Quick Actions Row -->
+                            <div class="row pt-4">
+                                <div class="col-md-6">
+                                    <h4 class="text-primary mb-3">Quick Actions</h4>
+                                    <div class="d-flex flex-wrap">
+                                        <button class="btn btn-sm btn-outline-primary m-1" onclick="window.openRegisterCropModal()">
+                                            <i class="fas fa-plus"></i> Register Product
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-primary m-1" onclick="window.openDashModal('Generate Batch ID', 'farmer-batch')">
+                                            <i class="fas fa-cube"></i> Create Batch
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-primary m-1" onclick="window.openDashModal('Inventory Report Generated.', 'product-view')">
+                                            <i class="fas fa-file-alt"></i> View Reports
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-primary m-1" onclick="window.simulateScan()">
+                                            <i class="fas fa-qrcode"></i> Scan QR Code
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Compliance Status -->
+                                <div class="col-md-6">
+                                    <h4 class="text-primary mb-3">Compliance Status</h4>
+                                    <div class="d-flex flex-wrap">
+                                        <button class="btn btn-sm btn-success m-1" onclick="window.openDashModal('Product Licenses', 'compliance-licenses')">
+                                            <i class="fas fa-file-contract"></i> Product Licenses (Valid)
+                                        </button>
+                                        <button class="btn btn-sm btn-success m-1" onclick="window.openDashModal('Quality Certificates', 'compliance-certs')">
+                                            <i class="fas fa-certificate"></i> Quality Certificates (Active)
+                                        </button>
+                                        <button class="btn btn-sm btn-success m-1" onclick="window.openDashModal('Active GMP Certification', 'compliance-gmp')">
+                                            <i class="fas fa-building"></i> Active GMP Certification
+                                        </button>
+                                        <button class="btn btn-sm btn-warning m-1" onclick="window.openDashModal('Certificate Renewal Alert', 'compliance-renewal')">
+                                            <i class="fas fa-bell"></i> Certificate renewal due in 30 days
+                                        </button>
+                                        <button class="btn btn-sm btn-primary m-1" onclick="window.openDashModal('View All Compliance History', 'compliance-viewall')">
+                                            <i class="fas fa-clipboard-check"></i> View All Compliance
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Recent Activity and Performance -->
+                            <div class="row pt-4">
+                                <div class="col-md-6">
+                                    <h4 class="text-primary mb-3">Recent Activity</h4>
+                                    <div class="activity-item">
+                                        <p class="mb-0 small fw-bold">New batch created</p>
+                                        <p class="mb-0 small text-muted">Batch #BT-2025-001 for Ashwagandha Tablets registered - 2 hours ago</p>
+                                    </div>
+                                    <div class="activity-item">
+                                        <p class="mb-0 small fw-bold">Quality test completed</p>
+                                        <p class="mb-0 small text-muted">Batch #BT-2025-098 passed all quality parameters - 5 hours ago</p>
+                                    </div>
+                                    <div class="activity-item">
+                                        <p class="mb-0 small fw-bold">Shipment dispatched</p>
+                                        <p class="mb-0 small text-muted">Order #ORD-1234 shipped to distributor - 1 day ago</p>
+                                    </div>
+                                    <div class="activity-item">
+                                        <p class="mb-0 small fw-bold">Product verified</p>
+                                        <p class="mb-0 small text-muted">Consumer verified product #PRD-001 - 2 days ago</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h4 class="text-primary mb-3">Production Performance</h4>
+                                    <div class="card p-3 border-0 bg-light">
+                                        <p class="text-muted small">Monthly batch production and quality metrics</p>
+                                        <p class="text-center text-muted small py-3">
+                                            <i class="fas fa-chart-area fa-3x" style="color: var(--accent-teal);"></i>
+                                            <br>Chart visualization will be implemented with recharts
+                                        </p>
+                                    </div>
+                                    <h4 class="text-primary mb-3 mt-4">Recent Verifications</h4>
+                                    <div class="stat-metric-card border-left-0">
+                                        <ul class="list-unstyled mb-0 small">
+                                            <li><i class="fas fa-mobile-alt me-2"></i> Consumer scans today: 42</li>
+                                            <li><i class="fas fa-truck-loading me-2"></i> Unique products verified: 18</li>
+                                            <li><i class="fas fa-shield-alt me-2"></i> Authenticity confirmed: 100%</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Content - Dynamically displayed based on role (Hidden by default) -->
+                <div id="dashboard-content" class="row">
+                    <!-- Farmer Dashboard (B.1) -->
+                    <div id="farmer-dash" class="col-md-12" style="display: none;">
+                        <h3 class="text-center mb-4" style="color: var(--primary-green);">
+                            Farmer Operations: Cultivation & Data Logging
+                        </h3>
+                        <div class="row justify-content-center">
+                            <div class="col-md-4">
+                                <div class="dashboard-feature-card">
+                                    <i class="fas fa-upload d-block"></i>
+                                    <h5 class="mb-3">1. Upload Harvest Data</h5>
+                                    <p class="text-muted small">Input herb type, cultivation method, and harvest quantity. Securely timestamped.</p>
+                                    <button class="btn btn-sm btn-primary" onclick="window.openRegisterCropModal()">Open Data Form</button>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="dashboard-feature-card">
+                                    <i class="fas fa-map-marker-alt d-block"></i>
+                                    <h5 class="mb-3">2. GPS Mapping & Origin</h5>
+                                    <p class="text-muted small">Verify farm location and geo-tag the collection event for immutable provenance.</p>
+                                    <button class="btn btn-sm btn-primary" onclick="window.openDashModal('Check GPS Zone', 'farmer-gps')">Check GPS Zone</button>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="dashboard-feature-card">
+                                    <i class="fas fa-barcode d-block"></i>
+                                    <h5 class="mb-3">3. Batch ID Generation</h5>
+                                    <p class="text-muted small">Generate unique Batch IDs and associate them with existing certifications.</p>
+                                    <button class="btn btn-sm btn-primary" onclick="window.openDashModal('Generate Batch ID', 'farmer-batch')">Generate Batch</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Processor Dashboard (B.2) -->
+                    <div id="processor-dash" class="col-md-12" style="display: none;">
+                        <h3 class="text-center mb-4" style="color: var(--primary-green);">
+                            Processor Operations: Production & Packaging
+                        </h3>
+                         <div class="row justify-content-center">
+                            <div class="col-md-4">
+                                <div class="dashboard-feature-card">
+                                    <i class="fas fa-cog d-block"></i>
+                                    <h5 class="mb-3">1. Processing Stages Log</h5>
+                                    <p class="text-muted small">Log steps: drying, cleaning, grinding, extraction. Smart contracts validate sequence.</p>
+                                    <button class="btn btn-sm btn-primary" onclick="window.openDashModal('Log Processing Steps', 'processor-log')">Log New Step</button>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="dashboard-feature-card">
+                                    <i class="fas fa-vial d-block"></i>
+                                    <h5 class="mb-3">2. Quality Testing Upload</h5>
+                                    <p class="text-muted small">Upload lab reports (potency, purity, contaminants) directly to the blockchain record.</p>
+                                    <button class="btn btn-sm btn-primary" onclick="window.openDashModal('Upload Quality Report', 'processor-upload')">Upload Report</button>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="dashboard-feature-card">
+                                    <i class="fas fa-box d-block"></i>
+                                    <h5 class="mb-3">3. Packaging Verification</h5>
+                                    <p class="text-muted small">Finalize the batch, generate dynamic QR codes, and log final packaging details.</p>
+                                    <button class="btn btn-sm btn-primary" onclick="window.openDashModal('Finalize Batch', 'processor-finalize')">Finalize Batch</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Regulator Dashboard (B.3) -->
+                    <div id="regulator-dash" class="col-md-12" style="display: none;">
+                        <h3 class="text-center mb-4" style="color: var(--primary-green);">
+                            Regulator Console: Compliance & Fraud Monitoring
+                        </h3>
+                        <div class="row justify-content-center">
+                            <div class="col-md-4">
+                                <div class="dashboard-feature-card">
+                                    <i class="fas fa-balance-scale d-block"></i>
+                                    <h5 class="mb-3">1. Compliance Monitoring</h5>
+                                    <p class="text-muted small">View real-time compliance scores against AYUSH and Organic standards for all active batches.</p>
+                                    <button class="btn btn-sm btn-primary" onclick="window.openDashModal('Compliance Scoreboard', 'regulator-compliance')">View Scoreboard</button>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="dashboard-feature-card">
+                                    <i class="fas fa-search d-block"></i>
+                                    <h5 class="mb-3">2. Batch Verification Portal</h5>
+                                    <p class="text-muted small">Instantly trace any Batch ID from origin to consumer. Audit trails are immutable.</p>
+                                    <button class="btn btn-sm btn-primary" onclick="window.openDashModal('Run Trace Audit', 'regulator-audit')">Run Trace Audit</button>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="dashboard-feature-card">
+                                    <i class="fas fa-exclamation-triangle d-block"></i>
+                                    <h5 class="mb-3">3. Alerts & Flags</h5>
+                                    <p class="text-muted small">Receive automated alerts for sensor threshold violations or missing process logs.</p>
+                                    <button class="btn btn-sm btn-primary" onclick="window.openDashModal('Check Anomalies', 'regulator-alerts')">Check Anomalies</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 4. Products Section -->
+        <section id="product-dash-section" class="py-5 bg-white">
+            <div class="container">
+                <h2 class="text-center mb-5" style="color: var(--deep-violet);">
+                    <i class="fas fa-box-open me-2"></i> Product Management Portal
+                </h2>
+                <h4 class="text-center mb-4 text-muted" id="product-dash-welcome"></h4>
+                <div class="row justify-content-center">
+                    <div class="col-md-3">
+                        <div class="dashboard-feature-card">
+                            <i class="fas fa-eye d-block"></i>
+                            <h5 class="mb-3">View Product Inventory</h5>
+                            <p class="text-muted small">Access a real-time list of all registered herbal products, stock levels, and associated Batch IDs.</p>
+                            <button class="btn btn-sm btn-primary" onclick="window.openDashModal('View Product Inventory', 'product-view')">Open Inventory List</button>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="dashboard-feature-card">
+                            <i class="fas fa-plus-circle d-block"></i>
+                            <h5 class="mb-3">Register New Product</h5>
+                            <p class="text-muted small">Define product metadata and link to raw herb batches.</p>
+                            <button class="btn btn-sm btn-primary" onclick="window.openRegisterCropModal()">Register Product</button>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="dashboard-feature-card">
+                            <i class="fas fa-tasks d-block"></i>
+                            <h5 class="mb-3">Batch Management</h5>
+                            <p class="text-muted small">View the status of active and historical herb batches. Manage transfers and recalls.</p>
+                            <button class="btn btn-sm btn-primary" onclick="window.openDashModal('Manage Batches', 'product-batch')">Manage Batches</button>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="dashboard-feature-card">
+                            <i class="fas fa-tags d-block"></i>
+                            <h5 class="mb-3">SKU & Labeling Tools</h5>
+                            <p class="text-muted small">Generate and manage unique serialization codes (SKUs) and labels.</p>
+                            <button class="btn btn-sm btn-primary" onclick="window.openDashModal('Generate SKU Labels', 'product-sku')">Generate Labels</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Supply Chain Section -->
+        <section id="supply-chain-dash-section" class="py-5 bg-light-green-bg">
+            <div class="container">
+                <h2 class="text-center mb-5" style="color: var(--deep-violet);">
+                    <i class="fas fa-exchange-alt me-2"></i> Supply Chain Visibility
+                </h2>
+                <h4 class="text-center mb-4 text-muted" id="supply-chain-dash-welcome"></h4>
+                <div class="row justify-content-center">
+                    <div class="col-md-4">
+                        <div class="dashboard-feature-card">
+                            <i class="fas fa-code-branch d-block"></i>
+                            <h5 class="mb-3">Full Traceability Log</h5>
+                            <p class="text-muted small">View the chronological, immutable record of every transaction from farm to warehouse.</p>
+                            <button class="btn btn-sm btn-primary" onclick="window.openDashModal('Query Blockchain History', 'chain-log')">View Transaction History</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="dashboard-feature-card">
+                            <i class="fas fa-thermometer-half d-block"></i>
+                            <h5 class="mb-3">IoT Monitoring Center</h5>
+                            <p class="text-muted small">Monitor real-time sensor data (temperature, humidity) during transport and storage.</p>
+                            <button class="btn btn-sm btn-primary" onclick="window.openDashModal('Access Live IoT Feeds', 'chain-iot')">Access Live Feeds</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="dashboard-feature-card">
+                            <i class="fas fa-map-marked-alt d-block"></i>
+                            <h5 class="mb-3">Route & Logistics Tracking</h5>
+                            <p class="text-muted small">Track GPS location, route efficiency, and ETA for key shipments.</p>
+                            <button class="btn btn-sm btn-primary" onclick="window.openDashModal('Monitor Fleet Logistics', 'chain-logistics')">Monitor Fleet</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Quality Section -->
+        <section id="quality-dash-section" class="py-5 bg-white">
+            <div class="container">
+                <h2 class="text-center mb-5" style="color: var(--deep-violet);">
+                    <i class="fas fa-flask me-2"></i> Quality Assurance & Testing
+                </h2>
+                <h4 class="text-center mb-4 text-muted" id="quality-dash-welcome"></h4>
+                <div class="row justify-content-center">
+                    <div class="col-md-4">
+                        <div class="dashboard-feature-card">
+                            <i class="fas fa-upload d-block"></i>
+                            <h5 class="mb-3">Lab Report Upload</h5>
+                            <p class="text-muted small">Securely upload final lab analysis reports, including purity and contaminant screening.</p>
+                            <button class="btn btn-sm btn-primary" onclick="window.openDashModal('Upload Test Results', 'quality-upload')">Upload Test Results</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="dashboard-feature-card">
+                            <i class="fas fa-certificate d-block"></i>
+                            <h5 class="mb-3">Certification & Compliance Check</h5>
+                            <p class="text-muted small">Validate that batches meet internal quality standards and AYUSH regulations.</p>
+                            <button class="btn btn-sm btn-primary" onclick="window.openDashModal('Run Compliance Check', 'quality-check')">Run Compliance Check</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="dashboard-feature-card">
+                            <i class="fas fa-robot d-block"></i>
+                            <h5 class="mb-3">AI Quality Prediction</h5>
+                            <p class="text-muted small">(Demo) Generate AI summary for quality reports using Gemini API.</p>
+                            <button class="btn btn-sm btn-primary" onclick="window.generateAISummary(event)">✨ AI Summary</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Output Box for Quality Section -->
+                <div class="row justify-content-center">
+                    <div class="col-md-12">
+                        <div id="quality-ai-result-box" class="card text-center" style="display: none;">
+                            <div class="card-body">
+                                <p class="card-text text-muted">Click '✨ AI Summary' to generate an LLM analysis of the latest quality report.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Legacy Solutions Section (Kept hidden) -->
+        <section id="solutions-legacy" class="py-5 bg-light-green-bg">
+            <!-- Placeholder for old solutions content -->
+        </section>
+
+        <!-- 8. Consumer Verification Section -->
+        <section id="verify" class="py-5 bg-white">
+            <div class="container">
+                <h2 class="text-center mb-5" style="color: var(--hero-bg-dark);">
+                    Instant Traceability: Empowering Consumers
+                </h2>
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <div class="d-flex justify-content-center mb-4 mb-md-0">
+                            <!-- Mobile Phone Scanning QR Code (Base64 SVG) -->
+                            <img 
+                                src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIyNSIgdmlld0JveD0iMCAwIDMwMCAyMjUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjE4MCIgcng9IjE1IiBmaWxsPSIjMTcyQTNBQSIvPjxyZWN0IHg9IjE1IiB5PSIxNSIgd2lkdGg9IjkwIiBoZWlnaHQ9IjE3MCIgcng9IjEwIiBmaWxsPSIjRkZGIi8+PHJlY3QgeD0iMTIwIiB5PSI0MCIgd2lkdGg9IjE0MCIgaGVpZ2h0PSIxNDAiIHJ4PSI1IiBmaWxsPSIjMDBCNjZCIi8+PHBhdGggZD0iTTEzMCA1MEgxNDBWNjBINzMwWk0xNDUgNTBIMTU1VjYwSDE0NVpNMjAwIDUwSDIxMFY2MEgyMDBaTTIxNSA1MEgyMjVWNjAyMjRaTTIzMCA1MEgyNDBWNjAyMzBaTTI0NSA1MEgyNTVWNjAyNDVaTTIzMCA3MEgyNDVWODBoLTIwVjcwWk0xMzAgODBIMTU1VjkwSDE0NVpNMTQ1IDEwMEgxNjBWMTIwSDE0NVpNMTcwIDEwMEgxODBWMTIwSDE3MFpNMTE1IDExMEgxMjVWMTIwSDExNVpNMjIwIDUwSDIyNVY2MDIyMFpNMjcwIDcwSDI4MFY4MEgyNzBaTTIzMCA5MEgyNDVWOTBoLTIwVjcwWk0xNjAgMTIwVjE0MEgxNDBWMTIwWk0xMjUgMTMwVjE0MEgxMTVWMzBaTTI0MCAxMjAINzcwVjE0MEgyNDBWMTIwWk0zMDAgMjMwQzI5MCAyMDUgMjgwIDIwNSAyODAgMjMwcy0yMCA1NS0yMCA1NVYyNTBsMjAtMjAiIGZpbGw9IiNGRkMzMDAiLz48cGF0aCBkPSJNMjUwIDEzNUgyNjBWMjQ1SDI1MFpNMjcwIDE0NUgyODBWMTU1SDI3MFpNMjk1IDE3MEgzMDVWMThIMjk5Wk0zMjAgMTUwSDMzMFYxNjBIMzIwWk0xNjUgMTU1SDE3NVYxNjVIMTY1Wk0yNDAgMTYwVjE3MEgyMzBWMTYwWk0yMTUgMTc1SDE3NVYxODVIMjE1Wk0xOTAgMTkwSDIwMFYyMDBIMTkwWk0xMzAgMTgwSDE0MFYxOTBIMTcwWk0xNTAgMTcwSDE2MFYxODVIMTcwWk0xODAgMTkwSDIwMFYyMDBIMTgwWk0yMTUgMTMwVjE0MEgyMzBWMTMwWiIgZmlsbD0id2hpdGUiLz48Y2lyY2xlIGN4PSIyNDAiIGN5PSIxMTUiIHI9IjI1IiBmaWxsPSIjRkZDMzAwIi8+PHBhdGggZD0iTTI0MCAxMDBsMjAgMjAtMjAtMjBaIiBmaWxsPSIjMTcyQTNBQSIvPjwvc3ZnPg==" 
+                                alt="Mobile Scan Graphic" 
+                                class="embedded-img" 
+                                style="max-width: 300px;"
+                            />
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="lead mt-4 mt-md-0">
+                            Consumers demand verified information about origin, handling, and processing. Ayutrace delivers transparency at the point of purchase.
+                        </p>
+                        
+                        <!-- Verification Panel -->
+                        <div class="verify-panel mt-4">
+                            <h4 class="content-heading mb-3">
+                                <i class="fas fa-shield-alt me-2"></i> Instant Trust Check:
+                            </h4>
+                            <ul class="list-group list-group-flush border-0">
+                                <li class="list-group-item border-0">
+                                    <i class="fas fa-check-circle me-2" style="color: var(--deep-violet);"></i>
+                                    Authenticity Check: Confirms the product is bonafide, not counterfeit. (98.4% success rate).
+                                </li>
+                                <li class="list-group-item border-0">
+                                    <i class="fas fa-check-circle me-2" style="color: var(--deep-violet);"></i>
+                                    Origin Data: Farm location, farmer details, and cultivation method.
+                                </li>
+                                <li class="list-group-item border-0">
+                                    <i class="fas fa-check-circle me-2" style="color: var(--deep-violet);"></i>
+                                    Certification Log: Quality certifications and processing steps recorded on the ledger.
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Action Block -->
+                        <div class="mt-4 d-flex align-items-center flex-wrap">
+                            <button class="btn btn-primary btn-lg me-3 mb-2" onclick="window.simulateScan()">
+                                <i class="fas fa-mobile-alt me-2"></i> Run Verification
+                            </button>
+                            <button class="btn btn-info btn-lg me-3 mb-2 text-white" onclick="window.runFullDiagnostics()">
+                                <i class="fas fa-stethoscope me-2"></i> Run Diagnostics
+                            </button>
+                            <button class="btn btn-secondary btn-lg mb-2" id="btn-generate-insights" disabled onclick="window.generateHerbInsights(event)">
+                                ✨ Herb Insights
+                            </button>
+                        </div>
+                        <p class="mt-2 text-muted small">Average scan response time: 1.9 seconds.</p>
+                         
+                        <!-- AI Output Box for Verify Section -->
+                        <div class="row justify-content-center">
+                            <div class="col-md-12">
+                                <div id="verify-ai-result-box" class="card text-center" style="display: none;">
+                                    <div class="card-body">
+                                        <p class="card-text text-muted">
+                                            Click '✨ Herb Insights' after scanning to generate LLM-powered consumer guidance.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. About & Roadmap Section -->
+        <section id="about" class="py-5 bg-light-green-bg">
+            <div class="container">
+                <h2 class="text-center mb-5" style="color: var(--deep-violet);">
+                    Our Commitment to Technology & Innovation
+                </h2>
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="content-card">
+                            <h3 class="content-heading">
+                                <i class="fas fa-graduation-cap me-2"></i> Project Foundation
+                            </h3>
+                            <p>Ayutrace is a modern, scalable solution, born from the innovation of the MIT School of Computing in Pune.</p>
+                            <!-- MIT-ADT University Logo (Crest - Base64 SVG) -->
+                            <img 
+                                src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5uYW1lL3N2ZyIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxNTAiIHZpZXdCb3g9IjAgMCAxNTAgMTUwIj48Y2lyY2xlIGN4PSI3NSIgY3k9Ijc1IiByPSI3MCIgZmlsbD0iI0ZGRkMzMDAiLz48Y2lyY2xlIGN4PSI3NSIgY3k9Ijc1IiByPSI2MCIgZmlsbD0iIzU4MTg0NSIvPjxyZWN0IHg9IjU1IiB5PSI4MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjRkZGRkZGIi8+PHJlY3QgeD0iNjAiIHk9Ijc1IiB3aWR0aD0iMzAiIGhlaWdodD0iNSIgZmlsbD0iI0ZGRkZGRiIvPjxwYXRoIGQ9Ik02MCA3NUw3NSA1NUw5MCA3NSIgZmlsbD0iI0ZGRkZGRiIvPjx0ZXh0IHg9Ijc1IiB5PSIxNDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk1JVC1BRFQuIFVOSVZFUlNJVFlPPC90ZXh0Pjwvc3ZnPg==" 
+                                alt="MIT-ADT University Logo" 
+                                class="rounded-img" 
+                                style="max-width: 150px;"
+                            />
+                            <p class="small mt-2">
+                                Developed by Adarsh Kumar Singh, Anushri Gore, Nitisha Kumari, Prachi Patil under Prof. Rupesh Hushangabade.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="content-card">
+                            <h3 class="content-heading">
+                                <i class="fas fa-chart-line me-2"></i> Future Roadmap (2025+)
+                            </h3>
+                            <p>We are continuously evolving the platform to maintain the highest standards of digital trust.</p>
+                            <ul class="list-unstyled">
+                                <li>
+                                    <i class="fas fa-circle-notch me-2" style="color: var(--accent-gold);"></i>
+                                    AI Quality Detection: Computer vision for herb quality based on color and texture.
+                                </li>
+                                <li>
+                                    <i class="fas fa-circle-notch me-2" style="color: var(--accent-gold);"></i>
+                                    Dynamic Pricing: Using blockchain metrics (purity, sustainability score) for fair pricing.
+                                </li>
+                                <li>
+                                    <i class="fas fa-circle-notch me-2" style="color: var(--accent-gold);"></i>
+                                    Offline Functionality: Offline-first model for farmers in remote locations.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODALS (For Forgot Password and Access Request) -->
+
+    <!-- Forgot Password Modal -->
+    <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header modal-header-green">
+            <h5 class="modal-title" id="forgotPasswordModalLabel">
+                <i class="fas fa-key me-2"></i> Reset Your Password
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <form onsubmit="handlePasswordReset(event)">
+            <div class="modal-body">
+              <p class="text-muted">
+                Enter the email address associated with your Ayutrace account. We will send you a reset link.
+              </p>
+              <div class="mb-3">
+                <label for="resetEmail" class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="resetEmail" required>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-primary">Send Reset Link</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Access Request Modal -->
+    <div class="modal fade" id="requestAccessModal" tabindex="-1" aria-labelledby="requestAccessModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header modal-header-purple">
+            <h5 class="modal-title" id="requestAccessModalLabel">
+                <i class="fas fa-user-plus me-2"></i> Request System Access
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <form onsubmit="handleAccessRequest(event)">
+            <div class="modal-body">
+              <p class="text-muted">
+                Use this form to request access for a new stakeholder account (Farmer, Processor, Regulator).
+              </p>
+              <div class="mb-3">
+                <label for="requestName" class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="requestName" required>
+              </div>
+              <div class="mb-3">
+                <label for="requestEmail" class="form-label">Contact Email</label>
+                <input type="email" class="form-control" id="requestEmail" required>
+              </div>
+              <div class="mb-3">
+                <label for="requestRole" class="form-label">Requested Role</label>
+                <select class="form-select" id="requestRole" required>
+                    <option value="" disabled selected>Select desired role...</option>
+                    <option value="farmer">Farmer</option>
+                    <option value="processor">Processor</option>
+                    <option value="regulator">Regulator</option>
+                    <option value="transporter">Transporter</option>
+                </select>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-primary" style="background-color: var(--deep-violet); border-color: var(--deep-violet);">
+                  Submit Request
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD SIMULATION MODAL -->
+    <div class="modal fade" id="dataSimulationModal" tabindex="-1" aria-labelledby="dataSimulationModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header modal-header-purple">
+            <h5 class="modal-title" id="dataSimulationModalLabel">Simulation Result</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p id="simulation-status-message" class="fw-bold text-center"></p>
+            <hr>
+            <div id="simulation-detail-content" class="text-muted small">
+                <!-- Detailed content based on action will be injected here -->
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE MODAL -->
+    <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header modal-header-green">
+                    <h5 class="modal-title" id="profileModalLabel">
+                        <i class="fas fa-id-card me-2"></i> User Profile Details
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h4 class="text-center" id="profile-user-name" style="color: var(--deep-violet);"></h4>
+                    <p class="text-center text-muted" id="profile-user-role"></p>
+                    <hr>
+                    <div id="profile-details-content">
+                        <!-- Details injected by JS function -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button 
+                        type="button" 
+                        class="btn btn-outline-danger me-auto" 
+                        data-bs-dismiss="modal" 
+                        onclick="window.handleLogout()"
+                    >
+                        <i class="fas fa-sign-out-alt me-2"></i> Log Out
+                    </button>
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- REGISTER CROP MODAL -->
+    <div class="modal fade" id="registerCropModal" tabindex="-1" aria-labelledby="registerCropModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header modal-header-green">
+                    <h5 class="modal-title" id="registerCropModalLabel">
+                        <i class="fas fa-plus-circle me-2"></i> Register New Crop/Batch Data
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form onsubmit="handleCropRegistration(event)">
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="scientificName" class="form-label">Scientific Name</label>
+                                <input type="text" class="form-control" id="scientificName" placeholder="E.g., Withania somnifera" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="location" class="form-label">Plant/Processing Location</label>
+                                <input type="text" class="form-control" id="location" placeholder="E.g., Pune, Loni Farm Sector B" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="quantity" class="form-label">Quantity (kg)</label>
+                                <input type="number" class="form-control" id="quantity" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="price" class="form-label">Price/Kg (₹)</label>
+                                <input type="number" class="form-control" id="price" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="harvestDate" class="form-label">Harvest Date</label>
+                                <input type="date" class="form-control" id="harvestDate" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Cultivation Method</label>
+                                <select class="form-select" id="cultivationMethod" required>
+                                    <option selected disabled value="">Select method</option>
+                                    <option>Organic</option>
+                                    <option>Natural</option>
+                                    <option>Traditional</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Quality Grade</label>
+                                <select class="form-select" id="qualityGrade" required>
+                                    <option selected disabled value="">Select grade</option>
+                                    <option>Premium A+</option>
+                                    <option>Premium A</option>
+                                    <option>Grade B</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="medicinalUses" class="form-label">
+                                Medicinal Uses (comma-separated)
+                            </label>
+                            <input type="text" class="form-control" id="medicinalUses" placeholder="E.g., Stress reduction, Immune support">
+                        </div>
+
+                        <div class="mb-3 p-3 border rounded">
+                            <label for="herbPhotos" class="form-label fw-bold">
+                                <i class="fas fa-camera me-2"></i> Upload Herb Photos
+                            </label>
+                            <input class="form-control" type="file" id="herbPhotos" accept=".png, .jpg, .jpeg" multiple>
+                            <small class="text-muted">PNG, JPG up to 5MB per file.</small>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button 
+                            type="button" 
+                            class="btn btn-outline-secondary" 
+                            data-bs-dismiss="modal"
+                        >
+                            <i class="fas fa-times me-2"></i> Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus-square me-2"></i> Add Crop
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Footer -->
+    <footer class="py-4" style="background-color: var(--hero-bg-dark);">
+        <div class="container text-center text-white">
+            <p>&copy; <script>document.write(new Date().getFullYear())</script> Ayutrace. All Rights Reserved.</p>
+            <p><small>PBL Project, MIT School of Computing, MIT-ADT University, Pune.</small></p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- App Logic (Firebase, Gemini, Dashboard Logic) -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
